@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monpon · Revisão do português</title>
+<meta name="claude:search" content="A review page for the Portuguese text of a language-learning app. A native speaker marks each word and sentence as correct, to fix, or unsure, and writes corrections; the app owner can pre-approve items first. Topic tabs, progress bar and filters, like a proofreading checklist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8ef,#1b1712);--card:light-dark(#ffffff,#26211b);--ink:light-dark(#2a2118,#f5ede3);--mute:light-dark(#7a6a58,#b8a893);--line:light-dark(#efe2d0,#3a3128);--or:#F28A2E;--teal:#2BB5A8;--ok:#3a9d3a;--fix:#d9692b;--q:#8A5CD6;--gold:#E8B416}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--or);color:#fff;padding:22px 16px 0}
+.wrap{max-width:900px;margin:0 auto}
+h1{font-size:34px;line-height:1.05;margin:0 0 6px;font-weight:900}
+.lead{margin:0 0 14px;opacity:.95;max-width:62ch}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:0}
+.tabs button{flex:none;border:0;border-radius:14px 14px 0 0;padding:10px 14px;font:800 15px Nunito,sans-serif;background:rgba(255,255,255,.22);color:#fff;cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.tabs small{font-weight:700;opacity:.75;margin-inline-start:6px}
+main{padding:16px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);display:grid;gap:8px}
+.prog{height:12px;border-radius:9px;background:var(--line);overflow:hidden;display:flex}
+.prog i{display:block;height:100%}
+.row1{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.count{font-weight:800}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:6px 12px;font:700 14px Nunito,sans-serif;min-height:40px;cursor:pointer}
+.filters button[aria-pressed=true]{border-color:var(--or);background:var(--or);color:#fff}
+h2{font-size:22px;margin:22px 0 4px;font-weight:900}
+h2 + p{margin:0 0 10px;color:var(--mute)}
+.item{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin:8px 0;display:grid;gap:8px}
+.item[data-s=ok]{border-color:color-mix(in srgb,var(--ok) 55%,transparent)}
+.item[data-s=fix]{border-color:var(--fix)}
+.item[data-s=doubt]{border-color:var(--q)}
+.item[data-l=true]{border-color:var(--gold)}
+.top{display:flex;gap:10px;align-items:flex-start}
+.n{color:var(--mute);font-weight:800;font-size:13px;padding-top:4px;width:2.2em;flex:none}
+.pt{font-size:19px;font-weight:800;line-height:1.3}
+.mean{color:var(--mute);font-size:15px}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.btns button{flex:1 1 0;min-width:96px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);font:800 15px Nunito,sans-serif;cursor:pointer}
+.btns button[data-v=ok][aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.btns button[data-v=fix][aria-pressed=true]{background:var(--fix);border-color:var(--fix);color:#fff}
+.btns button[data-v=doubt][aria-pressed=true]{background:var(--q);border-color:var(--q);color:#fff}
+.btns button[data-v=liran][aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2a2118}
+.more{display:grid;gap:6px}
+.more[hidden]{display:none}
+input[type=text]{width:100%;font:600 16px Nunito,sans-serif;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+input:focus-visible,button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.saved{font-size:13px;color:var(--ok);font-weight:800;min-height:1em}
+.note{background:var(--card);border-radius:14px;padding:12px 14px;border:2px dashed var(--line);color:var(--mute)}
+.empty{text-align:center;padding:30px;color:var(--mute);font-weight:700}
+.status{font-size:13px;color:var(--mute)}
+[dir=rtl] .n{text-align:right}
+@media (prefers-reduced-motion:no-preference){.item{transition:border-color .2s}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1 id="title">Monpon · Revisão do português</h1>
+  <p class="lead" id="lead">Uma app que ensina português de Portugal a quem começa do zero. Veja se cada palavra e frase está correta e natural em Portugal (não no Brasil). O significado em inglês é só para saber o que queremos dizer.</p>
+  <div class="tabs" id="tabs" role="tablist"></div>
+</div></header>
+<main><div class="wrap">
+  <div class="bar">
+    <div class="prog" id="prog"></div>
+    <div class="row1"><span class="count" id="count">A carregar…</span><div class="filters" id="filters"></div></div>
+  </div>
+  <p class="status" id="status"></p>
+  <div id="list"><p class="empty">A carregar…</p></div>
+</div></main>
+<script type="application/json" id="data">[{"id": "cafe", "he": "בית קפה", "pt": "Café", "items": [{"pt": "Ao fundo", "en": "At the back", "he": "בסוף", "id": "ca-1b5cac6874", "k": "w"}, {"pt": "Até amanhã", "en": "See you tomorrow", "he": "נתראה מחר", "id": "ca-b445f6fdd5", "k": "w"}, {"pt": "Açúcar", "en": "Sugar", "he": "סוכר", "id": "ca-ca7d10cb0b", "k": "w"}, {"pt": "O balcão", "en": "The counter", "he": "הדלפק", "id": "ca-54e9700f10", "k": "w"}, {"pt": "Uma bica", "en": "A bica (a small espresso)", "he": "ביקה (אספרסו קטן)", "id": "ca-75e850e2c7", "k": "w"}, {"pt": "Um bolo", "en": "A cake", "he": "עוגה", "id": "ca-12de9369a5", "k": "w"}, {"pt": "Bom dia", "en": "Good morning", "he": "בוקר טוב", "id": "ca-65463ee664", "k": "w"}, {"pt": "Uma cadeira", "en": "A chair", "he": "כיסא", "id": "ca-bac47430ba", "k": "w"}, {"pt": "Um café", "en": "A coffee", "he": "קפה אחד", "id": "ca-854af980ad", "k": "w"}, {"pt": "Cartão", "en": "Card", "he": "כרטיס", "id": "ca-f7b7dadf52", "k": "w"}, {"pt": "Cartão ou dinheiro", "en": "Card or cash", "he": "בכרטיס או במזומן", "id": "ca-640718e5d3", "k": "w"}, {"pt": "A casa de banho", "en": "The toilet", "he": "השירותים", "id": "ca-f75f9b3c1e", "k": "w"}, {"pt": "Um chá", "en": "Tea", "he": "תה", "id": "ca-3cb76e1594", "k": "w"}, {"pt": "Uma chávena", "en": "A cup", "he": "ספל", "id": "ca-94e49ac6d7", "k": "w"}, {"pt": "Com açúcar", "en": "With sugar", "he": "עם סוכר", "id": "ca-f06a64ec8f", "k": "w"}, {"pt": "Com leite", "en": "With milk", "he": "עם חלב", "id": "ca-25c9556aaa", "k": "w"}, {"pt": "A conta", "en": "The bill", "he": "החשבון", "id": "ca-5b5dd4b3bb", "k": "w"}, {"pt": "Um copo de água", "en": "A glass of water", "he": "כוס מים", "id": "ca-7648a18505", "k": "w"}, {"pt": "A ementa", "en": "The menu", "he": "התפריט", "id": "ca-becdc49756", "k": "w"}, {"pt": "Um euro e vinte", "en": "€1.20", "he": "1.20 אירו", "id": "ca-0c647656af", "k": "w"}, {"pt": "Um galão", "en": "A galão (milky coffee in a tall glass)", "he": "גלאו (קפה עם הרבה חלב בכוס גבוהה)", "id": "ca-bf2d72c744", "k": "w"}, {"pt": "Leite", "en": "Milk", "he": "חלב", "id": "ca-beb967c081", "k": "w"}, {"pt": "Mais alguma coisa", "en": "Anything else", "he": "עוד משהו", "id": "ca-fc4ab0c990", "k": "w"}, {"pt": "Uma meia de leite", "en": "A meia de leite (coffee with milk, in a cup)", "he": "מיה דה לייט (קפה עם חלב בספל)", "id": "ca-e18ed88471", "k": "w"}, {"pt": "O menu do dia", "en": "The menu do dia (set meal of the day)", "he": "תפריט היום (ארוחה במחיר קבוע)", "id": "ca-0481beb720", "k": "w"}, {"pt": "A mesa", "en": "The table", "he": "השולחן", "id": "ca-9c79b4618b", "k": "w"}, {"pt": "Não", "en": "No", "he": "לא", "id": "ca-23f93a61e3", "k": "w"}, {"pt": "Obrigada", "en": "Thank you", "he": "תודה", "id": "ca-c276b478ff", "k": "w"}, {"pt": "Olá", "en": "Hello", "he": "שלום", "id": "ca-3e16889d49", "k": "w"}, {"pt": "Para comer aqui", "en": "To eat here", "he": "לאכול כאן", "id": "ca-615dd19061", "k": "w"}, {"pt": "Para levar", "en": "To take away", "he": "לקחת", "id": "ca-aa00017714", "k": "w"}, {"pt": "Um pastel de nata", "en": "A pastel de nata (custard tart)", "he": "פאשטל דה נאטה (מאפה קרם)", "id": "ca-ae24881150", "k": "w"}, {"pt": "Uma sandes", "en": "A sandwich", "he": "כריך", "id": "ca-613be837e5", "k": "w"}, {"pt": "Se faz favor", "en": "Please", "he": "בבקשה", "id": "ca-e42b591f24", "k": "w"}, {"pt": "Sem açúcar", "en": "No sugar", "he": "בלי סוכר", "id": "ca-3eb694a357", "k": "w"}, {"pt": "Sem leite", "en": "No milk", "he": "בלי חלב", "id": "ca-0d76586199", "k": "w"}, {"pt": "O seu troco", "en": "Your change", "he": "העודף שלך", "id": "ca-eea0911ed8", "k": "w"}, {"pt": "Sim", "en": "Yes", "he": "כן", "id": "ca-813221ca5f", "k": "w"}, {"pt": "Uma sobremesa", "en": "A dessert", "he": "קינוח", "id": "ca-daea6371fb", "k": "w"}, {"pt": "Um sumo de laranja", "en": "Orange juice", "he": "מיץ תפוזים", "id": "ca-a72061058e", "k": "w"}, {"pt": "Só o galão", "en": "Just the galão", "he": "רק הגלאו", "id": "ca-bc50b6ad65", "k": "w"}, {"pt": "O talão", "en": "The receipt", "he": "הקבלה", "id": "ca-4eb0fbfffc", "k": "w"}, {"pt": "Uma torrada", "en": "Buttered toast (torrada)", "he": "טוסט עם חמאה (טורדה)", "id": "ca-77205400a4", "k": "w"}, {"pt": "Uma tosta mista", "en": "A toasted ham and cheese sandwich", "he": "טוסט חם עם גבינה וחזיר", "id": "ca-0cdbae4aa7", "k": "w"}, {"pt": "O troco", "en": "The change", "he": "העודף", "id": "ca-d2744fc955", "k": "w"}, {"pt": "Diga.", "en": "Yes? What can I get you?", "he": "כן? מה תרצה?", "id": "ca-e475afdad5", "k": "s"}, {"pt": "Não, obrigado.", "en": "No, thank you.", "he": "לא, תודה.", "id": "ca-b4eec719c0", "k": "s"}, {"pt": "Um café, se faz favor.", "en": "A coffee, please.", "he": "קפה אחד, בבקשה.", "id": "ca-17fef1af1a", "k": "s"}, {"pt": "Bom dia! Bom dia!", "en": "Good morning! Good morning!", "he": "בוקר טוב! בוקר טוב!", "id": "ca-93f4306f37", "k": "s"}, {"pt": "Obrigado, bom dia!", "en": "Thank you, have a good day!", "he": "תודה, יום טוב!", "id": "ca-e4b81cfa82", "k": "s"}, {"pt": "Diga, se faz favor. Um café?", "en": "Go ahead, please. A coffee?", "he": "כן, בבקשה? קפה?", "id": "ca-3c9f95d1a9", "k": "s"}, {"pt": "Sim, se faz favor.", "en": "Yes, please.", "he": "כן, בבקשה.", "id": "ca-bce1d44037", "k": "s"}, {"pt": "Bom dia! Diga.", "en": "Good morning! What can I get you?", "he": "בוקר טוב! מה תרצה?", "id": "ca-4794ce8a77", "k": "s"}, {"pt": "Uma bica e um pastel de nata, se faz favor.", "en": "A bica and a pastel de nata, please.", "he": "ביקה ופאשטל דה נאטה, בבקשה.", "id": "ca-b32233a162", "k": "s"}, {"pt": "Uma bica, se faz favor.", "en": "A bica, please.", "he": "ביקה, בבקשה.", "id": "ca-450cfa1fd2", "k": "s"}, {"pt": "Um galão, se faz favor.", "en": "A galão, please.", "he": "גלאו, בבקשה.", "id": "ca-146e4776a6", "k": "s"}, {"pt": "Um copo de água, se faz favor.", "en": "A glass of water, please.", "he": "כוס מים, בבקשה.", "id": "ca-67d6192a95", "k": "s"}, {"pt": "Um galão? Uma bica?", "en": "A galão? A bica?", "he": "גלאו? ביקה?", "id": "ca-7eb76191e7", "k": "s"}, {"pt": "Sem açúcar, obrigado.", "en": "No sugar, thank you.", "he": "בלי סוכר, תודה.", "id": "ca-984ffab7f7", "k": "s"}, {"pt": "Pastel de nata... tosta mista...", "en": "Pastel de nata... tosta mista...", "he": "פאשטל דה נאטה... טוסטה מישטה...", "id": "ca-67d998a510", "k": "s"}, {"pt": "Diga, se faz favor.", "en": "Yes, go ahead.", "he": "כן, בבקשה?", "id": "ca-d38033f937", "k": "s"}, {"pt": "Um pastel de nata, se faz favor.", "en": "A pastel de nata, please.", "he": "פאשטל דה נאטה, בבקשה.", "id": "ca-41ba0455fb", "k": "s"}, {"pt": "Uma tosta mista, se faz favor.", "en": "A tosta mista, please.", "he": "טוסטה מישטה, בבקשה.", "id": "ca-b966b79622", "k": "s"}, {"pt": "Não, um pastel de nata, se faz favor.", "en": "No, a pastel de nata, please.", "he": "לא, פאשטל דה נאטה, בבקשה.", "id": "ca-69fd625690", "k": "s"}, {"pt": "Sim, obrigado.", "en": "Yes, thank you.", "he": "כן, תודה.", "id": "ca-0d7ee8f628", "k": "s"}, {"pt": "O que vai ser?", "en": "What will it be?", "he": "מה יהיה?", "id": "ca-9aeb7bd2d3", "k": "s"}, {"pt": "Queria uma bica.", "en": "I’d like a bica.", "he": "הייתי רוצה ביקה.", "id": "ca-2e8d2bec2d", "k": "s"}, {"pt": "É só isso, obrigado.", "en": "That’s all, thank you.", "he": "זה הכול, תודה.", "id": "ca-4e4d142026", "k": "s"}, {"pt": "Quer que aqueça?", "en": "Do you want me to warm it up?", "he": "רוצה שאחמם?", "id": "ca-5dd64fcb51", "k": "s"}, {"pt": "Bom dia! O que vai ser?", "en": "Good morning! What will it be?", "he": "בוקר טוב! מה יהיה?", "id": "ca-b659413286", "k": "s"}, {"pt": "Queria um galão, se faz favor.", "en": "I’d like a galão, please.", "he": "הייתי רוצה גלאו, בבקשה.", "id": "ca-6b12615a85", "k": "s"}, {"pt": "É só isso.", "en": "That’s all.", "he": "זה הכול.", "id": "ca-19394daddd", "k": "s"}, {"pt": "Não, obrigado. É só isso.", "en": "No, thank you. That’s all.", "he": "לא, תודה. זה הכול.", "id": "ca-d1cf885124", "k": "s"}, {"pt": "Diga, se faz favor. O que vai ser?", "en": "Go ahead, please. What will it be?", "he": "כן, בבקשה. מה יהיה?", "id": "ca-dde2d0e865", "k": "s"}, {"pt": "Sim, um pastel de nata, se faz favor.", "en": "Yes, a pastel de nata, please.", "he": "כן, פאשטל דה נאטה, בבקשה.", "id": "ca-8fb298691c", "k": "s"}, {"pt": "Não, e um pastel de nata, se faz favor.", "en": "No, and a pastel de nata, please.", "he": "לא, וגם פאשטל דה נאטה, בבקשה.", "id": "ca-326f1493ae", "k": "s"}, {"pt": "Sim, é só isso.", "en": "Yes, that’s all.", "he": "כן, זה הכול.", "id": "ca-458dcfafbc", "k": "s"}, {"pt": "Zé, uma meia de leite, se faz favor!", "en": "Zé, a meia de leite, please!", "he": "זה, מיה דה לייט, בבקשה!", "id": "ca-eafb746b2e", "k": "s"}, {"pt": "Uma meia de leite? Sim!", "en": "A meia de leite? Yes!", "he": "מיה דה לייט? כן!", "id": "ca-0af9372aee", "k": "s"}, {"pt": "O galão e o pastel de nata. Se faz favor.", "en": "The galão and the pastel de nata. Here you are.", "he": "הגלאו והפאשטל דה נאטה. בבקשה.", "id": "ca-747523fd83", "k": "s"}, {"pt": "Queria uma bica, se faz favor.", "en": "I’d like a bica, please.", "he": "הייתי רוצה ביקה, בבקשה.", "id": "ca-f3e51676c2", "k": "s"}, {"pt": "Uma meia de leite, se faz favor.", "en": "A meia de leite, please.", "he": "מיה דה לייט, בבקשה.", "id": "ca-9b7d0005fd", "k": "s"}, {"pt": "Esta mesa está livre?", "en": "Is this table free?", "he": "השולחן הזה פנוי?", "id": "ca-134696c2de", "k": "s"}, {"pt": "Sente-se, faz favor.", "en": "Have a seat, please.", "he": "שב, בבקשה.", "id": "ca-d3d68207bf", "k": "s"}, {"pt": "Onde é a casa de banho?", "en": "Where is the toilet?", "he": "איפה השירותים?", "id": "ca-08463c8b21", "k": "s"}, {"pt": "Ao fundo, à direita.", "en": "At the back, on the right.", "he": "בסוף, מימין.", "id": "ca-efc52d220f", "k": "s"}, {"pt": "Para levar ou para comer aqui?", "en": "To take away or to eat here?", "he": "לקחת או לאכול כאן?", "id": "ca-cc98188e49", "k": "s"}, {"pt": "Para comer aqui, se faz favor.", "en": "To eat here, please.", "he": "לאכול כאן, בבקשה.", "id": "ca-f173cda2fb", "k": "s"}, {"pt": "Esta mesa está livre. Sente-se!", "en": "This table is free. Have a seat!", "he": "השולחן הזה פנוי. שב!", "id": "ca-fa37e2028d", "k": "s"}, {"pt": "Para levar? Para comer aqui?", "en": "To take away? To eat here?", "he": "לקחת? לאכול כאן?", "id": "ca-d7b8be9f90", "k": "s"}, {"pt": "Para levar, obrigado.", "en": "To take away, thank you.", "he": "לקחת, תודה.", "id": "ca-078ee25e20", "k": "s"}, {"pt": "Bom dia! Esta mesa está livre?", "en": "Good morning! Is this table free?", "he": "בוקר טוב! השולחן הזה פנוי?", "id": "ca-ccd12c012c", "k": "s"}, {"pt": "Sim? Diga.", "en": "Yes? What would you like?", "he": "כן? מה תרצה?", "id": "ca-d06097a842", "k": "s"}, {"pt": "Está, está. Sente-se, faz favor.", "en": "Yes, it is. Have a seat, please.", "he": "כן, פנוי. שב, בבקשה.", "id": "ca-fa28bb588d", "k": "s"}, {"pt": "Zé, a casa de banho está livre?", "en": "Zé, is the toilet free?", "he": "זה, השירותים פנויים?", "id": "ca-57f5aa0206", "k": "s"}, {"pt": "Está. Ao fundo, à direita.", "en": "It is. At the back, on the right.", "he": "פנוי. בסוף, מימין.", "id": "ca-1295f938e5", "k": "s"}, {"pt": "Onde é a casa de banho, se faz favor?", "en": "Where is the toilet, please?", "he": "איפה השירותים, בבקשה?", "id": "ca-13401f9164", "k": "s"}, {"pt": "O galão e a tosta mista. Se faz favor.", "en": "The galão and the tosta mista. Here you are.", "he": "הגלאו והטוסטה מישטה. בבקשה.", "id": "ca-e28f784709", "k": "s"}, {"pt": "Para comer aqui, sim?", "en": "To eat here, right?", "he": "לאכול כאן, נכון?", "id": "ca-fb6097e295", "k": "s"}, {"pt": "Sim, para comer aqui.", "en": "Yes, to eat here.", "he": "כן, לאכול כאן.", "id": "ca-c61850caef", "k": "s"}, {"pt": "Sopa, prato, bebida e café.", "en": "Soup, main course, drink and coffee.", "he": "מרק, מנה עיקרית, שתייה וקפה.", "id": "ca-01dee2b0a4", "k": "s"}, {"pt": "O que é isso?", "en": "What’s that?", "he": "מה זה?", "id": "ca-7e65af5127", "k": "s"}, {"pt": "A conta, se faz favor.", "en": "The bill, please.", "he": "את החשבון, בבקשה.", "id": "ca-9d22b1afd0", "k": "s"}, {"pt": "Mais alguma coisa? Uma sobremesa?", "en": "Anything else? A dessert?", "he": "עוד משהו? קינוח?", "id": "ca-501a6c98cc", "k": "s"}, {"pt": "Não, obrigado. A conta, se faz favor.", "en": "No, thank you. The bill, please.", "he": "לא, תודה. את החשבון, בבקשה.", "id": "ca-1368d14b96", "k": "s"}, {"pt": "Não, obrigado. A ementa, se faz favor.", "en": "No, thank you. The menu, please.", "he": "לא, תודה. את התפריט, בבקשה.", "id": "ca-916051896b", "k": "s"}, {"pt": "Bom dia! A ementa?", "en": "Good morning! The menu?", "he": "בוקר טוב! התפריט?", "id": "ca-5153cae11f", "k": "s"}, {"pt": "O menu do dia: sopa, prato, bebida e café.", "en": "The menu do dia: soup, main course, drink and coffee.", "he": "תפריט היום: מרק, מנה עיקרית, שתייה וקפה.", "id": "ca-3a4ce08eaa", "k": "s"}, {"pt": "Sim, o menu do dia, se faz favor.", "en": "Yes, the menu do dia, please.", "he": "כן, תפריט היום, בבקשה.", "id": "ca-938a8d2f32", "k": "s"}, {"pt": "Sopa, prato, bebida e café. Sim?", "en": "Soup, main course, drink and coffee. Yes?", "he": "מרק, מנה עיקרית, שתייה וקפה. כן?", "id": "ca-73302fb84a", "k": "s"}, {"pt": "Sopa, se faz favor.", "en": "Soup, please.", "he": "מרק, בבקשה.", "id": "ca-e9271a36f9", "k": "s"}, {"pt": "A ementa? A conta?", "en": "The menu? The bill?", "he": "התפריט? החשבון?", "id": "ca-f4dd804417", "k": "s"}, {"pt": "O café do menu: com leite?", "en": "The coffee with your menu: with milk?", "he": "הקפה של התפריט: עם חלב?", "id": "ca-334143cccf", "k": "s"}, {"pt": "Sem leite, obrigado.", "en": "No milk, thank you.", "he": "בלי חלב, תודה.", "id": "ca-c173c0e066", "k": "s"}, {"pt": "Sim, com leite, se faz favor.", "en": "Yes, with milk, please.", "he": "כן, עם חלב, בבקשה.", "id": "ca-8c5e102fec", "k": "s"}, {"pt": "O menu do dia, se faz favor.", "en": "The menu do dia, please.", "he": "תפריט היום, בבקשה.", "id": "ca-9586ae8393", "k": "s"}, {"pt": "Quanto é?", "en": "How much is it?", "he": "כמה זה?", "id": "ca-3b7610c78f", "k": "s"}, {"pt": "São setenta cêntimos.", "en": "That’s 70 cents.", "he": "זה 70 סנט.", "id": "ca-776445ffb2", "k": "s"}, {"pt": "São um euro e noventa.", "en": "That’s €1.90.", "he": "זה 1.90 אירו.", "id": "ca-1e8c87bcf1", "k": "s"}, {"pt": "Aqui tem.", "en": "Here you are.", "he": "הנה, בבקשה.", "id": "ca-accee53120", "k": "s"}, {"pt": "Obrigado! Até amanhã!", "en": "Thank you! See you tomorrow!", "he": "תודה! נתראה מחר!", "id": "ca-da58089d62", "k": "s"}, {"pt": "Quanto é, se faz favor?", "en": "How much is it, please?", "he": "כמה זה, בבקשה?", "id": "ca-a3ede6903f", "k": "s"}, {"pt": "A bica e o pastel de nata: um euro e noventa.", "en": "The bica and the pastel de nata: €1.90.", "he": "הביקה והפאשטל דה נאטה: 1.90 אירו.", "id": "ca-32ca800247", "k": "s"}, {"pt": "Um euro... e noventa cêntimos.", "en": "One euro... and ninety cents.", "he": "אירו אחד... ותשעים סנט.", "id": "ca-658e028a40", "k": "s"}, {"pt": "Dinheiro. Aqui tem.", "en": "Cash. Here you are.", "he": "מזומן. הנה, בבקשה.", "id": "ca-cafa691b82", "k": "s"}, {"pt": "Cartão, se faz favor.", "en": "By card, please.", "he": "בכרטיס, בבקשה.", "id": "ca-8298129f92", "k": "s"}, {"pt": "Cartão? Dinheiro?", "en": "Card? Cash?", "he": "כרטיס? מזומן?", "id": "ca-563c051871", "k": "s"}, {"pt": "Sim, até amanhã!", "en": "Yes, see you tomorrow!", "he": "כן, נתראה מחר!", "id": "ca-ba29a1b9e3", "k": "s"}]}]</script>
+<script>
+{
+const Q = new URLSearchParams(location.search);
+const KEY = Q.get('k') || '';
+const OWNER = Q.get('l') === 'he';
+const API = 'https://zihifuifvcykqfwzfafz.supabase.co/functions/v1/review';
+const call = (body) => fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ k: KEY, ...body }) }).then(async (r) => { const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'http'); return j; });
+const T = OWNER ? {
+  dir: 'rtl', lang: 'he', title: 'מונפון · אישור מוקדם', lead: 'סמן "✓ בטוח" על מה שאתה יודע בוודאות שהוא נכון. מה שתסמן לא יוצג לה. בקישור שלה היא רואה רק את השאר, בפורטוגזית.',
+  words: 'מילים וביטויים', sents: 'משפטים', wordsSub: 'לפי א״ב', sentsSub: 'לפי סדר הביקור',
+  sure: '✓ בטוח', left: (a, b) => `${a} אישרת · ${b} נשארו למקומית`, all: 'הכל', todo: 'עוד לא אישרתי', done: 'אישרתי', her: 'מה היא ענתה',
+  st: { ok: 'היא: ✓ תקין', fix: 'היא: ✎ לתקן', doubt: 'היא: ? ספק' }, empty: 'אין כאן כלום.', loading: 'טוען…', off: 'לא הצלחתי לשמור. בדוק את החיבור ונסה שוב.', bad: 'הקישור לא תקין. בקש את הקישור המלא.', saved: 'נשמר'
+} : {
+  dir: 'ltr', lang: 'pt', title: 'Monpon · Revisão do português', lead: document.getElementById('lead').textContent,
+  words: 'Palavras e expressões', sents: 'Frases', wordsSub: 'Por ordem alfabética', sentsSub: 'Pela ordem da visita',
+  left: (a, b) => `${a} de ${b} revistas`, all: 'Todas', todo: 'Por rever', done: 'Revistas',
+  ok: '✓ Está bem', fix: '✎ Corrigir', doubt: '? Dúvida', corr: 'A versão certa', note: 'Nota (opcional)',
+  empty: 'Nada aqui. Obrigado! 🎉', off: 'Não foi possível guardar. Verifique a ligação e tente de novo.', bad: 'O link não está completo. Peça o link certo.', saved: 'Guardado ✓'
+};
+document.documentElement.dir = T.dir; document.documentElement.lang = T.lang;
+document.getElementById('title').textContent = T.title; document.getElementById('lead').textContent = T.lead;
+document.title = T.title;
+
+const $ = (i) => document.getElementById(i);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let DATA = [], topic = null, filter = 'todo', R = {}, open = {};
+try { topic = localStorage.getItem('rv.topic'); } catch (e) {}
+
+const visible = (t) => t.items.filter((x) => OWNER || !R[x.id]?.liran);
+const isDone = (x) => OWNER ? !!R[x.id]?.liran : !!R[x.id]?.status;
+
+function tabs() {
+  $('tabs').innerHTML = DATA.map((t) => {
+    const v = visible(t), d = v.filter(isDone).length;
+    return `<button role="tab" data-t="${t.id}" aria-selected="${t.id === topic}">${esc(OWNER ? t.he : t.pt)}<small>${d}/${v.length}</small></button>`;
+  }).join('');
+}
+function bar() {
+  const t = DATA.find((x) => x.id === topic), v = visible(t);
+  if (OWNER) {
+    const a = t.items.filter((x) => R[x.id]?.liran).length;
+    $('count').textContent = T.left(a, t.items.length - a);
+    $('prog').innerHTML = `<i style="width:${a / t.items.length * 100}%;background:var(--gold)"></i>`;
+  } else {
+    const c = { ok: 0, fix: 0, doubt: 0 }; v.forEach((x) => { const s = R[x.id]?.status; if (s) c[s]++; });
+    $('count').textContent = T.left(c.ok + c.fix + c.doubt, v.length);
+    $('prog').innerHTML = ['ok', 'fix', 'doubt'].map((k) => `<i style="width:${c[k] / Math.max(1, v.length) * 100}%;background:var(--${k === 'doubt' ? 'q' : k})"></i>`).join('');
+  }
+  $('filters').innerHTML = [['todo', T.todo], ['done', T.done], ['all', T.all]].map(([k, l]) => `<button data-f="${k}" aria-pressed="${filter === k}">${l}</button>`).join('');
+}
+function card(x, n) {
+  const r = R[x.id] || {}, s = r.status || '';
+  const mean = OWNER ? (x.he || x.en) : x.en;
+  let btns, more = '';
+  if (OWNER) {
+    btns = `<button data-v="liran" aria-pressed="${!!r.liran}">${T.sure}</button>`;
+    if (s) more = `<div class="more"><span class="status">${T.st[s]}${r.correction ? ' → <b dir="ltr">' + esc(r.correction) + '</b>' : ''}${r.note ? ' · ' + esc(r.note) : ''}</span></div>`;
+  } else {
+    btns = ['ok', 'fix', 'doubt'].map((v) => `<button data-v="${v}" aria-pressed="${s === v}">${T[v]}</button>`).join('');
+    const show = s === 'fix' || s === 'doubt' || open[x.id];
+    more = `<div class="more" ${show ? '' : 'hidden'}>
+      <input type="text" id="c-${x.id}" data-field="correction" placeholder="${T.corr}" value="${esc(r.correction)}">
+      <input type="text" id="n-${x.id}" data-field="note" placeholder="${T.note}" value="${esc(r.note)}">
+    </div>`;
+  }
+  return `<div class="item" id="i-${x.id}" data-id="${x.id}" data-s="${s}" data-l="${!!r.liran && OWNER}">
+    <div class="top"><span class="n">${n}</span><div><div class="pt" dir="ltr">${esc(x.pt)}</div><div class="mean">${esc(mean)}</div></div></div>
+    <div class="btns">${btns}</div>${more}<span class="saved" id="s-${x.id}"></span></div>`;
+}
+function list() {
+  const t = DATA.find((x) => x.id === topic), v = visible(t);
+  const pass = (x) => filter === 'all' || (filter === 'done') === isDone(x);
+  let html = '', n = 0;
+  for (const [k, h, sub] of [['w', T.words, T.wordsSub], ['s', T.sents, T.sentsSub]]) {
+    const items = v.filter((x) => x.k === k);
+    const shown = items.map((x) => [x, items.indexOf(x) + 1]).filter(([x]) => pass(x));
+    if (!items.length) continue;
+    html += `<h2>${h}</h2><p>${sub} · ${items.length}</p>` + (shown.length ? shown.map(([x, i]) => card(x, i)).join('') : `<p class="empty">${T.empty}</p>`);
+    n += shown.length;
+  }
+  $('list').innerHTML = html;
+}
+function render() { tabs(); bar(); list(); }
+function refreshOne(id) {
+  const el = $('i-' + id); const t = DATA.find((x) => x.id === topic); const x = t.items.find((y) => y.id === id);
+  if (!el || !x) return;
+  if (el.contains(document.activeElement) && document.activeElement.tagName === 'INPUT') { el.dataset.s = R[id]?.status || ''; return; }
+  const num = el.querySelector('.n').textContent; el.outerHTML = card(x, num);
+}
+async function save(id, patch) {
+  const t = DATA.find((x) => x.id === topic), x = t.items.find((y) => y.id === id);
+  const next = { ...(R[id] || {}), ...patch, pt: x.pt, kind: x.k, topic, at: Date.now() };
+  R[id] = next;
+  try { await call({ action: 'save', id, topic, kind: x.k, pt: x.pt, patch }); const s = $('s-' + id); if (s) { s.textContent = T.saved; setTimeout(() => { if (s) s.textContent = ''; }, 1500); } }
+  catch (e) { $('status').textContent = T.off; }
+}
+
+document.addEventListener('click', (e) => {
+  const tb = e.target.closest('[data-t]'); if (tb) { topic = tb.dataset.t; try { localStorage.setItem('rv.topic', topic); } catch (er) {} render(); window.scrollTo({ top: 0 }); return; }
+  const f = e.target.closest('[data-f]'); if (f) { filter = f.dataset.f; bar(); list(); return; }
+  const b = e.target.closest('.btns button'); if (!b) return;
+  const id = b.closest('.item').dataset.id, v = b.dataset.v;
+  if (v === 'liran') save(id, { liran: !R[id]?.liran });
+  else { const cur = R[id]?.status; save(id, { status: cur === v ? null : v }); if (v !== 'ok') open[id] = true; }
+  refreshOne(id); tabs(); bar();
+  if (v !== 'liran' && v !== 'ok') setTimeout(() => $('c-' + id)?.focus(), 0);
+});
+document.addEventListener('change', (e) => {
+  const i = e.target.closest('input[data-field]'); if (!i) return;
+  const id = i.closest('.item').dataset.id;
+  if ((R[id]?.[i.dataset.field] || '') !== i.value) save(id, { [i.dataset.field]: i.value });
+});
+
+DATA = JSON.parse(document.getElementById('data').textContent);
+if (!DATA.find((t) => t.id === topic)) topic = DATA[0].id;
+function load() {
+  return call({ action: 'list', topic }).then((j) => {
+    $('status').textContent = '';
+    R = {}; for (const r of j.rows) R[r.id] = { liran: r.liran, status: r.status, correction: r.correction, note: r.note };
+    if (!(document.activeElement?.tagName === 'INPUT')) render();
+  }).catch((e) => { $('status').textContent = e.message === 'wrong_link' ? T.bad : T.off; render(); });
+}
+if (!KEY) { $('status').textContent = T.bad; render(); } else load();
+addEventListener('focus', () => { if (KEY) load(); });
+}
+</script>
+</body>
+</html>
